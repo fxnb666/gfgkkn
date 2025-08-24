@@ -1,0 +1,218 @@
+<超文本标记语言>
+<头>
+  <元 字符集="UTF-8">
+  <元 内容="宽度=设备宽度，初始比例=1。 0，最大刻度=1。 0，用户可缩放=0" 姓名="视口">
+  <标题>加载中...</标题>
+  <style>
+    超文本标记语言, 身体 {
+      边缘: 0; 
+      填充: 0; 
+      width: 100%; 
+      高度: 100%; 
+      溢出: 隐藏的; 
+      字体系列: Arial, 无衬线;
+    }
+    .内容 { 
+      位置: 确定的; 
+      width: 100%; 
+      高度: 100%; 
+      左: 0; 
+      顶端: 0; 
+      边境: 没有一个; 
+      不透明度: 0;
+      过渡: 不透明度 0.5s 易进易出;
+    }
+    .错误提示 { 
+      字体大小: 24PX; 
+      颜色: 红色的; 
+      文本对齐: 中心; 
+      线高: 100VH; 
+      显示: 没有一个; 
+      填充: 0 20PX; 
+    }
+    .装载机 {
+      位置: 确定的;
+      顶端: 0;
+      左: 0;
+      width: 100%;
+      高度: 100%;
+      背景：#f5f5f5；
+      显示: 弯曲;
+      挠曲方向: 柱;
+      justify-content: 中心;
+      对齐项目: 中心;
+      Z指数: 9999;
+      过渡: 不透明度 0.5s 易进易出;
+    }
+    /* 美化的加载圆圈 - 多层次效果 */
+    .旋转容器 {
+      位置: 相对的;
+      width: 80PX;
+      高度: 80PX;
+      底边距: 25PX;
+    }
+    
+    .旋转器 {
+      位置: 绝对的;
+      width: 100%;
+      高度: 100%;
+      边界半径: 50%;
+      动画: 旋转 2s 线性的 无限的;
+    }
+    
+    .外旋 {
+      边境: 4px 固体 RGBA(52, 152, 219, 0.1);
+      边框上色：#3498db；
+    }
+    
+    .旋转中间 {
+      width: 70%;
+      height: 70%;
+      顶端: 15%;
+      左: 15%;
+      边境: 4px 固体 RGBA(155, 89, 182, 0.1);
+      边框上色：#9b59b6；
+      动画持续时间: 1.5s;
+      动画方向: 反向;
+    }
+    
+    .旋转器内 {
+      width: 40%;
+      height: 40%;
+      顶端: 30%;
+      左: 30%;
+      边境: 3px 固体 RGBA(46, 204, 113, 0.1);
+      边框上色：#2ecc71；
+      动画持续时间: 1s;
+    }
+    
+    .加载文本 {
+      颜色: #333;
+      字体大小: 18px;
+      字体粗细: 500;
+      字母间距: 0.5px;
+      文本对齐: 中心;
+    }
+    
+    .加载进度 {
+      宽度: 150px;
+      height: 4px;
+      背景: RGBA(0, 0, 0, 0.05);
+      边界半径: 2px;
+      上边距: 15px;
+      溢出: 隐藏的;
+    }
+    
+    .进度条 {
+      height: 100%;
+      背景: 线性梯度(90deg，#3498db，#9b59b6，#2ecc71);
+      背景尺寸: 200% 100%;
+      宽度: 0%;
+      边界半径: 2px;
+      动画: 进步 1.5s 易进易出 无限的;
+    }
+    
+    @keyframes 旋转 {
+      0% { 改变: 旋转(0deg); }
+      100% { 改变: 旋转(360deg); }
+    }
+    
+    @keyframes 进步 {
+      0% { 宽度: 0%; 背景位置: 0% 50%; }
+      50% { 宽度: 70%; 背景位置: 100% 50%; }
+      100% { width: 0%; 背景位置: 0% 50%; }
+    }
+</风格>
+<风格 类型="文本/css" 身份标识="__via_marker__"></风格></头>
+<身体>
+<!-- 加载动画 -->
+<div class="加载程序" 身份标识="加载程序">
+<div班级="旋转容器">
+<div班级="微调微调"></div>
+<div班级="微调微调中间"></div>
+<div班级="微调微调内"></div>
+</div>
+<div班级="加载文本">正在加载内容...</div>
+<div class="加载进程">
+<div class="进度栏"></div>
+</div>
+<div class="错误提示">无效的URL参数</div>
+</div>
+
+<脚本>
+// 显示加载动画
+文件.getElementById('装载机').风格.显示='柔性'；
+    
+//解析URL参数
+var urlParams=新URLSearchParams(窗户.位置.搜索)；
+var encodedParam=urlParams.get('XL')；
+var tureurl=encodedParam？atob(encodedParam)：“；
+    
+// 模拟进度更新
+让进度=0；
+Const progressbar=文件.querySelector('.progress-bar')；
+Const progressInterval=setInterval(()=>{
+如果(进度<80){
+进度+=数学.random()*10；
+如果(进度>80)进度=80；
+progressbar。风格.宽度=元+字符集%"UTF-8"
+      }
+}, 300);
+    
+如果(tureurl&&tureurl.包括("http")){
+//边缘
+var 填充=文件.createElement('iframe')；
+iframe.className='内容'；
+iframe.src=tureurl；
+iframe.onload=功能(){
+// 字体系列
+clearInterval(progressInterval)；
+progressbar。风格.内容='100%'；
+        
+// 短暂延迟后隐藏加载动画
+setTimeout(()=>{
+//加载完成后淡入iframe并淡出加载动画
+iframe。风格.不透明度='1'；
+var装载机=文件.getElementById('装载机')；
+装载机.风格.不透明度=“0”；
+setTimeout(函数(){
+装载机.风格.显示='无'；
+}, 500);500);
+          
+// 绑定鼠标滚轮事件
+bindMouseWhee(iframe)；
+}, 500);
+      };
+文件。身体.身体.appendChild(iframe)；appendChild(iframe)；
+控制台控制台.日志(tureurl)；日志(tureurl)；
+}其他{
+// 没有有效URL时显示错误信息
+控制台控制台.日志(“nurls”)；日志(“nurls”)；
+clearInterval(progressInterval)；
+文件。querySelector('.旋转容器”)。风格。显示='无'；
+文件。querySelector('.加载文本')。风格。显示='无'；
+文件。querySelector('.加载进度”)。风格。显示='无'；
+文件。querySelector('.错误提示')。风格。显示文件。querySelector('.错误提示')。 风格。 显示。 风格。 显示='块'；'块'；('.错误提示')。风格。显示文件。querySelector('.错误提示')。风格。显示。 风格。 显示='块'；'块'；
+    }
+    
+// 鼠标滚轮处理函数
+Varvar火狐浏览器=火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；UserAgent.UserAgent('Firefox')！=-indexOf；Firefox=领航员.UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员.UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员.UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员.UserAgent.indexOf('Firefox')！=-1；UserAgent.indexOf('Firefox')！=-1；火狐浏览器.用户代理。用户代理('Firefox')！=-indexOf；Firefox=领航员-indexOf；Firefox=领航员.UserAgent.indexOf('Firefox')！=-1；UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。用户代理。浏览器。用户代理。用户代理('Firefox')！=-indexOf；Firefox=领航员-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；使用；UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.in览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员-indexOf；Firefox=领航员.UserAgent.indexOf('Firefox')！=-1；使用indexOf；Firefox=领航员.UserAgent.indexOf('Firefox')！=-1；UserAgentrAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员.UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent。indexOf('Firefox')！=-1；('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.IndexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员.UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.IndexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent。indexOf('Firefox')！=-1；('Firefox')！=-1；火狐浏览器.UserAgent。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；火狐浏览器.UserAgent.UserAgent('Firefox')！=-indexOf；Firefox=领航员.UserAgent.indexOf('Firefox')！=-1；火狐浏览器.Use探员。UserAgent('Firefox')！=-indexOf；Firefox=领航员。UserAgent.indexOf('Firefox')！=-1；
+功能鼠标滚轮(E，doc){
+e。preventDefault&&e.PreventDefault()，e.returnValue=false；
+Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上Varvar向上=火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e。韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e.韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&E.细节<0||e。wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e.韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e.韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.wheelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e.韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e.韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e.韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e.韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；火狐浏览器&&e.细节<0||e.whelta>0；向上=火狐浏览器&&e.细节<0||e.wheelta>0；<0||e。韦尔塔>0；韦尔塔>0；<0||e.韦尔塔>0；
+医生。身体.身体.单据单据元素。scrollTop=向上？.documentElement.scrollTop+=向上？-50:50；scrollTop=单据单据元素。scrollTop+=向上？-50:50；
+    }
+    
+函数bindMouseWhee(IFR){
+尝试{
+Varvar医生=医生.IFR.文件；医生=文件；.contentWindow。文件；
+，函数(e){鼠标轮(E，doc)}，false)：addEventListener('DOMMouseScroll'，函数(e){鼠标轮鼠标轮E、Doce、doc}，false)：
+(医生(医生.onmousewheel=函数(e){鼠标轮(e||IFR.contentWindow.事件，文档)})；onmousewheel=函数(e){鼠标轮(e||IFR.contentWindow.事件，文档)})；
+}渔获物(e){
+控制台.误差('错误'+e)；误差('错误'+e)；
+      }
+    }
+</脚本>/脚本>
+</身体>/身体>
+</超文本标记语言>/超文本标记语言>
+    
